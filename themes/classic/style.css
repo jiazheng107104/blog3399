@@ -1,0 +1,69 @@
+/* blog3399 - 主题2 Classic（经典双栏 · 月光博客风） */
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,"Microsoft YaHei","Noto Sans SC",sans-serif;color:#333;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+
+.b3-top{background:#fff;border-bottom:1px solid #eaedf1;position:sticky;top:0;z-index:50;}
+.b3-top-inner{max-width:1140px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.b3-brand{font-size:26px;font-weight:900;color:#1a1a1a;}
+.b3-nav{display:flex;gap:20px;flex-wrap:wrap;}
+.b3-nav a{font-size:14px;color:#666;transition:.2s;}
+.b3-nav a:hover{color:#1a8cff;}
+
+.b3-wrap{max-width:1140px;margin:0 auto;padding:30px 20px 40px;}
+.b3-layout{display:flex;gap:30px;align-items:flex-start;}
+.b3-content-col{flex:1;min-width:0;}
+.b3-sidebar{width:300px;flex-shrink:0;}
+
+.b3-page-title{font-size:20px;font-weight:700;margin:0 0 18px;}
+.b3-card{background:#fff;border:1px solid #eaedf1;border-radius:8px;padding:24px;margin-bottom:16px;transition:box-shadow .2s;}
+.b3-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.06);}
+.b3-card-title{font-size:20px;font-weight:700;margin:0 0 10px;line-height:1.4;}
+.b3-card-title a:hover{color:#1a8cff;}
+.b3-pin{display:inline-block;background:#1a8cff;color:#fff;font-size:11px;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;}
+.b3-card-meta{font-size:13px;color:#9aa3ad;margin-bottom:12px;}
+.b3-card-meta a{color:#9aa3ad;}
+.b3-card-meta a:hover{color:#1a8cff;}
+.b3-lock-tag{color:#e8453c;}
+.b3-card-excerpt{font-size:14px;color:#666;line-height:1.8;margin:0 0 12px;}
+.b3-readmore{font-size:13px;color:#1a8cff;font-weight:600;}
+
+.b3-side-card{background:#fff;border:1px solid #eaedf1;border-radius:8px;padding:18px;margin-bottom:16px;}
+.b3-side-title{font-size:15px;font-weight:700;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #1a8cff;display:inline-block;}
+.b3-side-search{display:flex;gap:8px;}
+.b3-side-search input{flex:1;min-width:0;padding:9px 11px;border:1px solid #dde2e8;border-radius:6px;font-size:13px;}
+.b3-side-search button{padding:9px 14px;background:#1a8cff;color:#fff;border:0;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap;}
+.b3-side-cats{list-style:none;padding:0;margin:0;}
+.b3-side-cats li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eef1f5;font-size:14px;}
+.b3-side-cats li:last-child{border-bottom:0;}
+.b3-side-cats a:hover{color:#1a8cff;}
+.b3-side-cats span{color:#b6bec7;font-size:12px;}
+.b3-side-links{list-style:none;padding:0;margin:0;}
+.b3-side-links li{padding:7px 0;font-size:14px;}
+.b3-side-links a:hover{color:#1a8cff;}
+
+.b3-pagination{display:flex;gap:6px;justify-content:center;margin:28px 0 0;flex-wrap:wrap;}
+.b3-pagination .pg{background:#fff;border:1px solid #eaedf1;color:#666;padding:7px 13px;border-radius:6px;font-size:13px;}
+.b3-pagination .pg:hover,.b3-pagination .pg.cur{background:#1a8cff;color:#fff;border-color:#1a8cff;}
+.b3-pagination .pg-dots{padding:7px 4px;color:#b6bec7;}
+
+.b3-empty{text-align:center;color:#9aa3ad;padding:80px 0;background:#fff;border-radius:8px;border:1px solid #eaedf1;}
+.b3-flash{padding:12px 16px;border-radius:6px;margin:0 0 16px;font-size:14px;}
+.b3-flash.ok{background:#dcfce7;color:#166534;}
+.b3-flash.err{background:#fee2e2;color:#991b1b;}
+
+.b3-footer{text-align:center;padding:30px 20px;color:#9aa3ad;font-size:12px;}
+.b3-ad{max-width:1140px;margin:20px auto;padding:0 20px;text-align:center;}
+
+.b3-notify{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1a8cff;color:#fff;padding:12px 44px 12px 20px;border-radius:30px;font-size:14px;box-shadow:0 8px 30px rgba(26,140,255,.4);z-index:999;max-width:90vw;}
+.b3-notify a{color:#fff;text-decoration:underline;font-weight:700;}
+.b3-notify-close{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1;}
+
+@media(max-width:860px){
+  .b3-layout{flex-direction:column;}
+  .b3-sidebar{width:100%;}
+}
+@media(max-width:600px){
+  .b3-brand{font-size:22px;}
+  .b3-nav{gap:14px;}
+}

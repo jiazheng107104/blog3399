@@ -1,0 +1,16 @@
+# 安装时生成的敏感配置（含加密主密钥）——切勿提交/分发
+includes/config.php
+
+# 运行期数据
+data/installed.lock
+data/*.log
+
+# 用户上传内容
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.swp
