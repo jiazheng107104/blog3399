@@ -13,7 +13,7 @@ $bg = setting('bg_color', '#f5f0e8');
 <body class="b3-starter">
 <header class="b3-top">
   <div class="b3-top-inner">
-    <a class="b3-brand" href="<?= e(url('')) ?>"><span class="dot"></span><?= e(setting('site_name','blog3399')) ?></a>
+    <a class="b3-brand" href="<?= e(url('')) ?>"><span class="dot"></span><?= e(setting('site_name','CipherQuill')) ?></a>
     <form class="b3-search" action="<?= e(base_url().'index.php') ?>" method="get">
       <input type="hidden" name="r" value="search">
       <input type="search" name="q" placeholder="搜索文章…" value="<?= e($search_q ?? '') ?>">

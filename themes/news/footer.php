@@ -2,7 +2,7 @@
 </div>
 <?php if (($context ?? '') === 'home') echo ad_slot(3); ?>
 <footer class="b3-footer">
-  <p>© <?= date('Y') ?> <?= e(setting('site_name','blog3399')) ?> · Powered by <strong>blog3399</strong></p>
+  <p>© <?= date('Y') ?> <?= e(setting('site_name','CipherQuill')) ?> · Powered by <strong>CipherQuill</strong></p>
 </footer>
 <?= notify_html() ?>
 <script src="<?= e(asset_url('js/site.js')) ?>"></script>

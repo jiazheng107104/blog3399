@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>登录 - blog3399 后台</title>
+<title>登录 - CipherQuill 后台</title>
 <style>
 *{box-sizing:border-box;}
 body{margin:0;font-family:-apple-system,"Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#1e293b,#0f172a);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
@@ -51,7 +51,7 @@ button:hover{background:#4338ca;}
 </head>
 <body>
 <form class="box" method="post" autocomplete="off">
-  <div class="logo"><span class="dot"></span>blog3399</div>
+  <div class="logo"><span class="dot"></span>CipherQuill</div>
   <div class="sub">管理员登录</div>
   <?php if ($error): ?><div class="err"><?= e($error) ?></div><?php endif; ?>
   <?= csrf_field() ?>

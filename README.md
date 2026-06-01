@@ -1,42 +1,113 @@
-# blog3399 · 轻量加密博客程序
+# CipherQuill
 
-专为 **谷歌 SEO** 优化、**占用内存极低**、**抗高并发**、**抗漏洞扫描** 的 PHP + MySQL 博客系统，开箱即用，适配 Linux 宝塔（BT）面板。
+**A lightweight, SEO-friendly, self-hosted blog & CMS with end-to-end encrypted posts.**
 
-## 特性
+CipherQuill is a fast, low-memory PHP + MySQL blogging engine built for people who want a beautiful public blog *and* the ability to publish password-protected, AES-256-GCM–encrypted articles that stay private even if the database is leaked. It ships with four production-ready themes, a clean admin panel, a comment system, ad slots, and a REST API designed for AI agents — and it installs in minutes on any Nginx/Apache host or one-click control panel.
 
-- **4 套精美主题**：Starter（卡片网格）/ Classic（经典双栏）/ News（新闻资讯）/ Minimal（极简标签），后台一键切换。
-- **加密博文**：正文 AES-256-GCM 加密落库，全站统一访问口令（bcrypt），可后台修改，脱库也无法破解。
-- **响应式**：自适应电脑、平板、手机各种屏幕与浏览器。
-- **图片库**：上传/删除/复制 URL，文章中一键插入。
-- **粘贴净化**：从其它网站复制的文章自动清除外来字体/颜色/背景等格式，套用本站统一排版；代码块仅展示不执行；保留段落与换行。
-- **评论系统**：任何人可填昵称+网址评论，后台审核/删除/关闭，纯文本防 XSS。
-- **广告位**：文章开头、文章底部、首页底部三处，支持任意代码。
-- **通知弹窗**：全站链接文字通知，可关闭。
-- **网站设置**：站点名、首页背景色、正文字体/字号/加粗、第三方流量统计代码。
-- **REST API**：面向 nanobot / openclaw 等 AI 智能体，Key 可生成/删除，支持 Markdown 发文。
-- **SEO**：RSS、sitemap.xml、canonical、Open Graph、语义化结构、可选伪静态美化链接。
+> 中文文档 / Chinese: see **[README.zh-CN.md](README.zh-CN.md)**
 
-## 快速开始（宝塔）
+---
 
-1. 上传全部文件到站点根目录，PHP 选 8.1，权限 755、所有者 www。
-2. 浏览器打开域名 → 自动进入安装向导 → 填数据库信息与站点名。
-3. 安装完成，默认管理员：
+## Why CipherQuill
 
-   | 用户名 | 密码 |
-   |--------|------|
+- **Truly private posts.** Encrypted articles are stored as AES-256-GCM ciphertext. A single site-wide passphrase (bcrypt-hashed, changeable) gates access. Even with full database access, an attacker cannot recover the plaintext, and no excerpt, title preview, or SEO metadata ever leaks the protected content.
+- **Built for search engines.** Clean semantic HTML, canonical URLs, Open Graph tags, an RSS feed, `sitemap.xml`, and `robots.txt` are generated out of the box. Optional pretty-URL rewrites are documented for Nginx and Apache.
+- **Lightweight & high-traffic ready.** No heavyweight framework, no background workers, no build step. Plain PHP with PDO and prepared statements — minimal memory footprint and easy horizontal scaling behind a CDN.
+- **Hardened by design.** 100% parameterized queries (SQL-injection safe), CSRF tokens on every state-changing request, per-action IP rate limiting, strict HTML sanitization with a tag whitelist, and non-executable code blocks in both posts and comments.
+- **Deploys anywhere.** Works on bare Nginx/Apache + PHP-FPM and on popular Linux hosting control panels. A *compatibility mode* means the site never 404s even before you configure URL rewrites.
+
+---
+
+## Features
+
+### Content & editing
+- Rich post editor with **image upload and inline insertion**.
+- **Media library** to upload, browse, copy URLs, and delete images.
+- **Custom per-post URLs (slugs)**, plus *Publish* and *Save as draft*.
+- **Paste sanitization** — content copied from other sites is stripped of foreign fonts, colors, and inline styles, then reflowed into the site's own clean typography. Paragraphs and line breaks are preserved; code is displayed, never executed.
+- Article body uses a clean, readable serif layout on a pure-white background (font family and size are adjustable from the admin).
+
+### Themes
+Four hand-crafted, fully responsive themes, switchable from the admin with one click:
+
+| Theme | Style |
+|-------|-------|
+| **Starter** | Warm, card-grid magazine layout |
+| **Classic** | Two-column blog with sidebar |
+| **News** | Dense news-portal list |
+| **Minimal** | Clean tag-pill list |
+
+All themes share a unified article-detail view and adapt to desktop, tablet, and mobile.
+
+### Engagement & monetization
+- **Comments** open to everyone (nickname + optional website), with admin moderation, deletion, and a global on/off switch. Comments are plain-text and XSS-safe.
+- **Three ad slots**: top of article, bottom of article, and homepage footer — each accepts arbitrary ad code.
+- **Site-wide notification banner** (link text), dismissible by visitors.
+
+### Administration
+- Configure site name, homepage background color, article font family/size/weight, and a third-party analytics snippet.
+- Category management, comment moderation, and API key management.
+- Default administrator account is created automatically by the installer.
+
+### REST API for AI agents
+- Generate and revoke API keys from the admin.
+- Publish posts programmatically (Markdown supported), optimized for AI publishing agents such as **[nanobot](https://github.com/HKUDS/nanobot)** and **[openclaw](https://github.com/openclaw/openclaw)**.
+- API keys are stored as a prefix + hash, so a database leak never exposes a usable key.
+
+---
+
+## Tech stack
+
+- **PHP 8.x** — PDO (MySQL), OpenSSL (AES-256-GCM), mbstring; DOM-based sanitizer with a regex fallback when `ext-dom` is unavailable.
+- **MySQL 5.7+ / 8.0** with `utf8mb4`.
+- **Vanilla front end** — no Node build, no runtime dependencies, no daemons.
+
+---
+
+## Quick start
+
+1. Upload all files to your site's web root. Set PHP to 8.1+, files to `755`, owner to your web user (e.g. `www`).
+2. Open your domain in a browser — the **install wizard** starts automatically. Enter your MySQL connection details and a site name.
+3. After install, sign in at **`/admin/`** with the default administrator account:
+
+   | Username | Password |
+   |----------|----------|
    | `niujiazheng` | `niujiazheng2027` |
 
-   后台地址：`/admin/`，默认博文访问密码 `blog3399pass`（请尽快修改）。
+   The default post-access passphrase is `cipherquillpass`.
 
-> 程序默认「兼容模式」运行，**不配置伪静态也不会 404**。需要美化链接再按《宝塔伪静态规则.md》启用。
+> **Security:** change the administrator password and the post-access passphrase immediately after your first login.
 
-## 文档
+CipherQuill runs in **compatibility mode** by default, so it works without any URL-rewrite rules (no 404s). Enable pretty URLs later using the rewrite rules in the deployment docs.
 
-- [部署说明书.md](部署说明书.md) — 完整安装与运维指南
-- [宝塔伪静态规则.md](宝塔伪静态规则.md) — Nginx/Apache 伪静态规则
-- [API使用文档.md](API使用文档.md) — AI 智能体发文接口
-- [安全审查报告.md](安全审查报告.md) — 全站安全审查与加固
+---
 
-## 技术栈
+## Documentation
 
-PHP 8.x（PDO/OpenSSL/mbstring）+ MySQL 5.7+/8.0 + 原生前端，无重型依赖、无常驻进程。
+- **[README.zh-CN.md](README.zh-CN.md)** — Chinese readme
+- **[部署说明书.md](部署说明书.md)** — Full installation & operations guide (Chinese)
+- **[宝塔伪静态规则.md](宝塔伪静态规则.md)** — Nginx/Apache pretty-URL (pseudo-static) rules (Chinese)
+- **[API使用文档.md](API使用文档.md)** — REST API guide for AI agents (Chinese)
+- **[安全审查报告.md](安全审查报告.md)** — Security audit & hardening report (Chinese)
+
+---
+
+## Security at a glance
+
+| Area | Measure |
+|------|---------|
+| Encrypted posts | AES-256-GCM ciphertext at rest; bcrypt-hashed site passphrase; zero plaintext/metadata leakage |
+| SQL injection | PDO prepared statements everywhere |
+| XSS | Output escaping + whitelist HTML sanitizer; plain-text comments |
+| CSRF | Token validation on all POST requests |
+| Brute force | Per-action, per-IP rate limiting |
+| Code execution | Post and comment code is rendered inert, never executed |
+| API keys | Stored as prefix + hash, never in plaintext |
+
+See the security audit report for the full review.
+
+---
+
+## License
+
+Released for personal and commercial self-hosting. See the repository for details.

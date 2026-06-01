@@ -1,6 +1,6 @@
 <?php
 /**
- * blog3399 REST API —— 面向 AI 智能体（nanobot / openclaw 等）的发文接口
+ * CipherQuill REST API —— 面向 AI 智能体（nanobot / openclaw 等）的发文接口
  * 鉴权：Authorization: Bearer <API_KEY> 或 X-API-Key: <API_KEY>
  * 入口：/api/?action=ping|categories|list_posts|create_post|update_post|upload
  */
@@ -67,7 +67,7 @@ $auth = api_auth();
 switch ($action) {
 
     case 'ping':
-        json_out(['ok' => true, 'name' => setting('site_name', 'blog3399'), 'version' => BLOG3399, 'key' => $auth['name']]);
+        json_out(['ok' => true, 'name' => setting('site_name', 'CipherQuill'), 'version' => BLOG3399, 'key' => $auth['name']]);
         break;
 
     case 'categories':

@@ -24,13 +24,13 @@ function admin_header(string $title, string $active = ''): void
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title><?= e($title) ?> - blog3399 后台</title>
+<title><?= e($title) ?> - CipherQuill 后台</title>
 <link rel="stylesheet" href="<?= e(asset_url('css/admin.css')) ?>?v=<?= BLOG3399 ?>">
 </head>
 <body>
 <div class="adm">
   <aside class="adm-side">
-    <div class="adm-logo"><span class="dot"></span>blog3399</div>
+    <div class="adm-logo"><span class="dot"></span>CipherQuill</div>
     <nav class="adm-nav">
       <a href="<?= e(admin_url('index.php')) ?>" class="<?= $active==='dash'?'on':'' ?>">📊 控制台</a>
       <a href="<?= e(admin_url('posts.php')) ?>" class="<?= $active==='posts'?'on':'' ?>">📝 文章管理</a>

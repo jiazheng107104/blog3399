@@ -1,6 +1,6 @@
 <?php
 /**
- * blog3399 前台入口 / 路由控制器
+ * CipherQuill 前台入口 / 路由控制器
  */
 define('BLOG3399', '1.0.0');
 require __DIR__ . '/includes/bootstrap.php';
@@ -86,7 +86,7 @@ function show_home(int $page): void
          LIMIT ' . (int)$perPage . ' OFFSET ' . (int)$offset,
         []
     );
-    $GLOBALS['meta_title'] = setting('site_name', 'blog3399') . ' - ' . setting('site_subtitle', '');
+    $GLOBALS['meta_title'] = setting('site_name', 'CipherQuill') . ' - ' . setting('site_subtitle', '');
     $GLOBALS['meta_desc']  = setting('site_description', '');
     render_front('list', [
         'context'    => 'home',
@@ -115,7 +115,7 @@ function show_category(string $slug, int $page): void
          LIMIT ' . (int)$perPage . ' OFFSET ' . (int)$offset,
         [$cat['id']]
     );
-    $GLOBALS['meta_title'] = $cat['name'] . ' - ' . setting('site_name', 'blog3399');
+    $GLOBALS['meta_title'] = $cat['name'] . ' - ' . setting('site_name', 'CipherQuill');
     $GLOBALS['meta_desc']  = '分类：' . $cat['name'];
     render_front('list', [
         'context'     => 'category',
@@ -148,7 +148,7 @@ function show_search(string $q, int $page): void
             [$like, $like]
         );
     }
-    $GLOBALS['meta_title'] = '搜索：' . $q . ' - ' . setting('site_name', 'blog3399');
+    $GLOBALS['meta_title'] = '搜索：' . $q . ' - ' . setting('site_name', 'CipherQuill');
     $GLOBALS['meta_desc']  = '搜索结果';
     render_front('list', [
         'context'    => 'search',
@@ -188,7 +188,7 @@ function show_post(string $slug): void
     }
     $post['rendered'] = $plain;
 
-    $GLOBALS['meta_title'] = $post['title'] . ' - ' . setting('site_name', 'blog3399');
+    $GLOBALS['meta_title'] = $post['title'] . ' - ' . setting('site_name', 'CipherQuill');
     // 加密文章不泄露任何正文/摘要到 SEO 元信息
     $GLOBALS['meta_desc']  = (int)$post['is_encrypted'] === 1
         ? '该文章已加密，需输入访问密码后阅读。'
@@ -258,7 +258,7 @@ function back(): void
 function not_found(): void
 {
     http_response_code(404);
-    $GLOBALS['meta_title'] = '404 页面不存在 - ' . setting('site_name', 'blog3399');
+    $GLOBALS['meta_title'] = '404 页面不存在 - ' . setting('site_name', 'CipherQuill');
     render_front('list', [
         'context' => 'notfound', 'posts' => [], 'page' => 1, 'total' => 0,
         'perPage' => 1, 'page_title' => '404 页面不存在', 'pagination' => '',
@@ -269,7 +269,7 @@ function render_rss(): void
 {
     $posts = db_all('SELECT title, slug, excerpt, created_at FROM posts WHERE status="published" AND is_encrypted=0 ORDER BY created_at DESC LIMIT 20');
     header('Content-Type: application/rss+xml; charset=utf-8');
-    $site = setting('site_name', 'blog3399');
+    $site = setting('site_name', 'CipherQuill');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<rss version="2.0"><channel>';
     echo '<title>' . e($site) . '</title><link>' . e(base_url()) . '</link>';

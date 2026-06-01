@@ -5,7 +5,7 @@ $flash = flash_get();
 
 <?php if (($context ?? '') === 'home'): ?>
 <section class="b3-hero">
-  <h1><?= e(setting('home_title', setting('site_name','blog3399'))) ?></h1>
+  <h1><?= e(setting('home_title', setting('site_name','CipherQuill'))) ?></h1>
   <p class="b3-hero-desc"><?= e(setting('site_description','')) ?></p>
   <p class="b3-hero-sub"><?= e(setting('site_subtitle','')) ?></p>
 </section>

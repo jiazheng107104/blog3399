@@ -1,6 +1,6 @@
 <?php
 /**
- * blog3399 安装向导
+ * CipherQuill 安装向导
  * 上传到服务器、绑定域名后访问 /install/ 即开始安装。
  * 仅需填写：数据库信息 + 网站名称。管理员账号自动初始化。
  */
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'insta
         $dbName = trim($_POST['db_name'] ?? '');
         $dbUser = trim($_POST['db_user'] ?? '');
         $dbPass = (string)($_POST['db_pass'] ?? '');
-        $siteName = trim($_POST['site_name'] ?? 'blog3399');
+        $siteName = trim($_POST['site_name'] ?? 'CipherQuill');
         $adminUser = trim($_POST['admin_user'] ?? 'niujiazheng');
         $adminPass = (string)($_POST['admin_pass'] ?? 'niujiazheng2027');
 
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'insta
                     'app_salt'  => $appSalt,
                     'installed' => true,
                 ];
-                $php = "<?php\n// blog3399 配置文件 —— 请勿泄露，包含数据库与加密主密钥\nreturn " . var_export($config, true) . ";\n";
+                $php = "<?php\n// CipherQuill 配置文件 —— 请勿泄露，包含数据库与加密主密钥\nreturn " . var_export($config, true) . ";\n";
                 if (@file_put_contents(CONFIG_FILE, $php) === false) {
                     throw new RuntimeException('无法写入 includes/config.php，请检查目录写权限（宝塔中将站点目录所有者设为 www）。');
                 }
@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'insta
                 $defaults = [
                     'site_name'        => $siteName,
                     'site_subtitle'    => '轻量 · 加密 · 极速博客',
-                    'site_description' => '由 blog3399 强力驱动的轻量加密博客系统，专为 SEO 与高并发优化。',
+                    'site_description' => '由 CipherQuill 强力驱动的轻量加密博客系统，专为 SEO 与高并发优化。',
                     'active_theme'     => 'starter',
                     'bg_color'         => '#f5f0e8',
                     'home_title'       => $siteName,
@@ -109,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'insta
                     'ad_slot1'         => '',
                     'ad_slot2'         => '',
                     'ad_slot3'         => '',
-                    'encrypted_password_hash' => password_hash('blog3399pass', PASSWORD_DEFAULT),
+                    'encrypted_password_hash' => password_hash('cipherquillpass', PASSWORD_DEFAULT),
                     'posts_per_page'   => '9',
                 ];
                 $ins = $pdo->prepare('INSERT INTO settings (skey, svalue) VALUES (?, ?) ON DUPLICATE KEY UPDATE svalue=VALUES(svalue)');
@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'insta
                 foreach ($cats as $c) { $ci->execute([$c[0], $c[1], $i++]); }
 
                 // 示例文章
-                $sampleContent = '<p>欢迎使用 <strong>blog3399</strong> 轻量加密博客程序！这是一篇示例文章。</p>'
+                $sampleContent = '<p>欢迎使用 <strong>CipherQuill</strong> 轻量加密博客程序！这是一篇示例文章。</p>'
                     . '<p>你可以在后台「文章管理」中编辑或删除它。本系统具备以下特性：</p>'
                     . '<ul><li>四套精美主题，后台一键切换</li><li>博文加密访问（AES-256-GCM 静态加密）</li>'
                     . '<li>图片库、自定义 URL、草稿/发布</li><li>评论、广告位、全站通知、第三方统计</li>'
@@ -140,8 +140,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'insta
                 $catId = (int)$pdo->query('SELECT id FROM categories ORDER BY id LIMIT 1')->fetchColumn();
                 $sp = $pdo->prepare('INSERT INTO posts (title, slug, content, excerpt, category_id, status, created_at, updated_at)
                                      VALUES (?, ?, ?, ?, ?, "published", ?, ?)');
-                $sp->execute(['欢迎使用 blog3399 博客系统', 'welcome', $sampleContent,
-                    '欢迎使用 blog3399 轻量加密博客程序！这是一篇示例文章。', $catId, $now, $now]);
+                $sp->execute(['欢迎使用 CipherQuill 博客系统', 'welcome', $sampleContent,
+                    '欢迎使用 CipherQuill 轻量加密博客程序！这是一篇示例文章。', $catId, $now, $now]);
 
                 // 安装锁
                 @file_put_contents(ROOT_PATH . '/data/installed.lock', $now);
@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'insta
                       <tr><td>管理后台</td><td><a href="' . e($base) . 'admin/">' . e($base) . 'admin/</a></td></tr>
                       <tr><td>管理员账号</td><td><code>' . e($adminUser) . '</code></td></tr>
                       <tr><td>管理员密码</td><td><code>' . e($adminPass) . '</code>（登录后可修改）</td></tr>
-                      <tr><td>默认博文访问密码</td><td><code>blog3399pass</code>（请在后台尽快修改）</td></tr>
+                      <tr><td>默认博文访问密码</td><td><code>cipherquillpass</code>（请在后台尽快修改）</td></tr>
                     </table>
                     <div class="alert warn"><strong>安全提示：</strong>请立即删除服务器上的 <code>/install</code> 目录！</div>
                     <p><a class="btn" href="' . e($base) . '">访问首页</a> &nbsp;
@@ -191,7 +191,7 @@ function install_page(string $title, string $body): string
     return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>' . e($title) . ' - blog3399 安装向导</title>
+    <title>' . e($title) . ' - CipherQuill 安装向导</title>
     <style>
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#1e293b,#0f172a);color:#1f2937;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
     .card{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:100%;max-width:620px;padding:36px}
@@ -212,7 +212,7 @@ function install_page(string $title, string $body): string
     table.info{width:100%;border-collapse:collapse;margin:10px 0}table.info td{padding:8px 10px;border-bottom:1px solid #eef2f7;font-size:14px}table.info td:first-child{color:#64748b;width:38%}
     code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px}
     </style></head><body><div class="card">
-    <div class="logo"><span class="dot"></span><strong style="font-size:18px">blog3399</strong></div>
+    <div class="logo"><span class="dot"></span><strong style="font-size:18px">CipherQuill</strong></div>
     ' . $body . '</div></body></html>';
 }
 
@@ -226,12 +226,12 @@ if ($step === '2' && $envOk) {
       <div><label>数据库地址</label><input name="db_host" value="' . e($_POST['db_host'] ?? '127.0.0.1') . '" required></div>
       <div style="max-width:120px"><label>端口</label><input name="db_port" value="' . e($_POST['db_port'] ?? '3306') . '" required></div>
     </div>
-    <label>数据库名</label><input name="db_name" value="' . e($_POST['db_name'] ?? '') . '" placeholder="blog3399" required>
+    <label>数据库名</label><input name="db_name" value="' . e($_POST['db_name'] ?? '') . '" placeholder="CipherQuill" required>
     <div class="row">
       <div><label>数据库用户名</label><input name="db_user" value="' . e($_POST['db_user'] ?? '') . '" required></div>
       <div><label>数据库密码</label><input type="password" name="db_pass" value=""></div>
     </div>
-    <label>网站名称</label><input name="site_name" value="' . e($_POST['site_name'] ?? 'blog3399') . '" required>
+    <label>网站名称</label><input name="site_name" value="' . e($_POST['site_name'] ?? 'CipherQuill') . '" required>
     <div class="row">
       <div><label>管理员用户名</label><input name="admin_user" value="' . e($_POST['admin_user'] ?? 'niujiazheng') . '" required></div>
       <div><label>管理员密码</label><input name="admin_pass" value="' . e($_POST['admin_pass'] ?? 'niujiazheng2027') . '" required></div>
@@ -250,5 +250,5 @@ foreach ($checks as $c) {
 $next = $envOk
     ? '<a class="btn" href="?step=2">下一步：填写数据库信息</a>'
     : '<div class="alert err">请先解决上述未通过项（宝塔中将站点目录所有者/权限设为 www，777 可写）。</div><a class="btn ghost" href="?step=1">重新检测</a>';
-echo install_page('环境检查', '<h1>欢迎安装 blog3399</h1><div class="sub">轻量加密博客程序 · 环境检查</div>
+echo install_page('环境检查', '<h1>欢迎安装 CipherQuill</h1><div class="sub">轻量加密博客程序 · 环境检查</div>
     <ul class="chk">' . $rows . '</ul>' . $next);

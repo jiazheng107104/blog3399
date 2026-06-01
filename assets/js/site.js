@@ -1,4 +1,4 @@
-/* blog3399 前台脚本：全站通知弹窗关闭（记忆） */
+/* CipherQuill 前台脚本：全站通知弹窗关闭（记忆） */
 (function () {
   var el = document.getElementById('b3-notify');
   if (!el) return;

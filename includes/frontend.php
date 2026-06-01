@@ -35,10 +35,10 @@ function get_categories(): array
 /* ----------------- SEO 头部 ----------------- */
 function seo_tags(): string
 {
-    $title = $GLOBALS['meta_title'] ?? setting('site_name', 'blog3399');
+    $title = $GLOBALS['meta_title'] ?? setting('site_name', 'CipherQuill');
     $desc  = $GLOBALS['meta_desc'] ?? setting('site_description', '');
     $canon = $GLOBALS['canonical'] ?? (base_url() . ltrim(current_route(), '/'));
-    $site  = setting('site_name', 'blog3399');
+    $site  = setting('site_name', 'CipherQuill');
     $out  = '<title>' . e($title) . '</title>' . "\n";
     $out .= '<meta name="description" content="' . e($desc) . '">' . "\n";
     $out .= '<link rel="canonical" href="' . e($canon) . '">' . "\n";
@@ -155,7 +155,7 @@ function render_front(string $view, array $vars = []): void
 {
     extract($vars, EXTR_SKIP);
     $site = [
-        'name' => setting('site_name', 'blog3399'),
+        'name' => setting('site_name', 'CipherQuill'),
         'subtitle' => setting('site_subtitle', ''),
         'description' => setting('site_description', ''),
     ];

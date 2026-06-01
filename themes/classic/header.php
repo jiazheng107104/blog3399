@@ -13,7 +13,7 @@ $bg = setting('bg_color', '#f7f8fa');
 <body class="b3-classic">
 <header class="b3-top">
   <div class="b3-top-inner">
-    <a class="b3-brand" href="<?= e(url('')) ?>"><?= e(setting('site_name','blog3399')) ?></a>
+    <a class="b3-brand" href="<?= e(url('')) ?>"><?= e(setting('site_name','CipherQuill')) ?></a>
     <nav class="b3-nav">
       <a href="<?= e(url('')) ?>">首页</a>
       <?php foreach (array_slice(get_categories(),0,6) as $c): ?>

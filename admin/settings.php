@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $act = $_POST['act'] ?? '';
 
     if ($act === 'general') {
-        set_setting('site_name', mb_substr(trim((string)($_POST['site_name'] ?? 'blog3399')),0,80,'UTF-8'));
+        set_setting('site_name', mb_substr(trim((string)($_POST['site_name'] ?? 'CipherQuill')),0,80,'UTF-8'));
         set_setting('home_title', mb_substr(trim((string)($_POST['home_title'] ?? '')),0,80,'UTF-8'));
         set_setting('site_subtitle', mb_substr(trim((string)($_POST['site_subtitle'] ?? '')),0,160,'UTF-8'));
         set_setting('site_description', mb_substr(trim((string)($_POST['site_description'] ?? '')),0,300,'UTF-8'));
@@ -113,7 +113,7 @@ admin_header('网站设置', 'settings');
     <div class="adm-box-body">
       <form method="post"><?= csrf_field() ?><input type="hidden" name="act" value="general">
         <div class="adm-form-grid">
-          <div><label class="adm-lbl">网站名称（站点标识）</label><input class="adm-input" name="site_name" value="<?= e(setting('site_name','blog3399')) ?>"></div>
+          <div><label class="adm-lbl">网站名称（站点标识）</label><input class="adm-input" name="site_name" value="<?= e(setting('site_name','CipherQuill')) ?>"></div>
           <div><label class="adm-lbl">首页大标题</label><input class="adm-input" name="home_title" value="<?= e(setting('home_title','')) ?>" placeholder="留空则使用网站名称"></div>
           <div><label class="adm-lbl">副标题</label><input class="adm-input" name="site_subtitle" value="<?= e(setting('site_subtitle','')) ?>"></div>
           <div><label class="adm-lbl">首页背景色</label><input class="adm-input" type="color" name="bg_color" value="<?= e(setting('bg_color','#ffffff')) ?>" style="height:42px;padding:4px"></div>
